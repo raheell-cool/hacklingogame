@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HackLingo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- DARK MODE TOGGLE -->
+  <div class="dark-toggle" onclick="toggleDarkMode()" title="Toggle Dark Mode">
+    <span class="toggle-label" id="toggleLabel">☀ LIGHT</span>
+    <div class="toggle-switch"></div>
+  </div>
+
+  <!-- VOLUME TOGGLE -->
+  <div class="volume-toggle" onclick="toggleMute()" title="Toggle Sound">
+    <span id="volumeIcon">🔊</span>
+  </div>
+
+  <!-- COUNTDOWN OVERLAY -->
+  <div id="countdownOverlay">
+    <div id="countdownNumber">3</div>
+  </div>
+
+  <!-- HOME SCREEN -->
+  <div class="home-screen" id="homeScreen">
+    <h1>HACKLINGO</h1>
+    <p>
+      Learn English through cyber missions,
+      complete every level,
+      and become the ultimate hacker agent.
+    </p>
+    <h3>Choose Your Agent</h3>
+    <div class="avatar-box">
+      <button onclick="selectAvatar('Agent Alpha 👨‍💻')">👨‍💻 Agent Alpha</button>
+      <button onclick="selectAvatar('Agent Zero 👩‍💻')">👩‍💻 Agent Zero</button>
+    </div>
+    <button onclick="startGame()">START GAME</button>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div class="terminal" id="gameScreen" style="display:none;">
+    <h1>HACKLINGO TERMINAL</h1>
+
+    <div class="agent-bar" id="agentBar">
+      👤 <span id="usernameDisplay">AGENT</span> &nbsp;|&nbsp; <span id="avatarDisplay"></span>
+    </div>
+
+    <h2 id="levelText">LEVEL 1</h2>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="hud">
+      <div id="livesDisplay">❤️ ❤️ ❤️</div>
+      <h2 id="timer">Time Left: 10s</h2>
+      <h2 id="score">Score: 0</h2>
+    </div>
+
+    <div id="output">
+      <p>> SYSTEM ONLINE...</p>
+      <p>> ACCESSING ENGLISH DATABASE...</p>
+    </div>
+
+    <div class="question-box">
+      <p id="question">Loading question...</p>
+
+      <!-- TEXT INPUT -->
+      <div id="textInputArea">
+        <input type="text" id="answer" placeholder="Type your answer here...">
+        <button onclick="checkAnswer()">ENTER</button>
+      </div>
+
+      <!-- MULTIPLE CHOICE -->
+      <div id="choicesArea" style="display:none;">
+        <div class="choices-grid" id="choicesGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="levelComplete" style="display:none;">
+    <h1 id="completeText">LEVEL COMPLETE ✅</h1>
+    <div id="badgeDisplay" class="badge-display"></div>
+    <h2 id="levelScore"></h2>
+    <h2 id="totalScore"></h2>
+    <h2 id="correctAnswers"></h2>
+    <h2 id="wrongAnswers"></h2>
+    <h2 id="levelReached"></h2>
+    <div class="result-buttons">
+      <button onclick="retryLevel()">↻ Retry Level</button>
+      <button id="nextButton" onclick="nextLevel()">▶ Next Level</button>
+      <button id="homeButton" onclick="goHome()" style="display:none;">🏠 Back To Home</button>
+    </div>
+  </div>
+
+  <!-- GAME OVER SCREEN -->
+  <div id="gameOverScreen" style="display:none;">
+    <h1>💀 GAME OVER</h1>
+    <p class="gameover-msg">> SYSTEM BREACH DETECTED. ALL LIVES LOST.</p>
+    <h2 id="gameOverScore"></h2>
+    <h2 id="gameOverLevel"></h2>
+    <div class="result-buttons">
+      <button onclick="goHome()">🏠 Back To Home</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
